@@ -90,7 +90,7 @@ def convert_to_markdown(json_path: Path, md_path: Path) -> None:
                 if 0 <= r < table.row_count and 0 <= c < table.column_count:
                     grid[r][c] = cell.text
             lines.append("\n")
-            lines.append(tabulate(grid, tablefmt="github"))
+            lines.append(tabulate(grid[1:], headers=grid[0], tablefmt="github"))
             lines.append("\n")
 
     md_path.write_text("\n".join(lines))
