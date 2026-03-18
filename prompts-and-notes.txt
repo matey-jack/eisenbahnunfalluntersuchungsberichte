@@ -1,0 +1,24 @@
+
+
+Write a Python script that does the following:
+
+I have some files on S3 that I want to pass to AWS Textract using the StartDocumentAnalysis with the Tables option enabled.
+S3_BUCKET = "matey-jack-bedrock-batch"
+S3_PREFIX = "EBU"
+PILOT_PREFIXES = "001 002 039 114 116 151 163 189 199 215 221 226 231 238".split(" ")
+
+The full filename needs to be discovered using an S3 call with prefix S3_PREFIX/p where p is each pilot prefix.
+
+Poll for completion slowly and pass the textract result to the textractor library to convert it to Markdown.
+But to be sure, also save the verbatim textract response.
+
+AWS region: eu-central-1
+AWS profile: llm-user
+
+---
+
+create character-counter.py it should read all output/*.md and get the counts of each Unicode character with code > 0x7f. Print the total counts per
+  character sorted by frequency. Also compare the proportional occurrence of those characters (normalized by file size) for each file with the global
+  proportions and report on all (file, character) pairs with a more than 30% deviation.
+  
+  
