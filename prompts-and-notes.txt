@@ -1,3 +1,5 @@
+Conclusion: AWS is too expensive for me and Claude says that there are better PDF miners than pdfminer.six which I should try.
+
 
 
 Write a Python script that does the following:
@@ -21,4 +23,15 @@ create character-counter.py it should read all output/*.md and get the counts of
   character sorted by frequency. Also compare the proportional occurrence of those characters (normalized by file size) for each file with the global
   proportions and report on all (file, character) pairs with a more than 30% deviation.
   
-  
+---
+
+the text out (presumably from page.get_text()) has a lot of spurious new lines. Often three newlines are in a row where there should be just one. Please fix and run it again.
+
+
+---
+
+| Header A | Header B |   ← 1. header row (required)
+|----------|----------|   ← 2. delimiter row (required, must be row 2)
+| cell     | cell     |   ← 3+ data rows
+
+
