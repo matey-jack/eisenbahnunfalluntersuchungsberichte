@@ -3,6 +3,7 @@
 Extract tables from S3 documents using AWS Textract and convert to Markdown.
 """
 
+import cbor2
 import json
 import re
 import sys
@@ -74,8 +75,14 @@ def collect_all_pages(textract_client, job_id: str, first_response: dict) -> dic
     return result
 
 
-def convert_to_markdown(json_path: Path, md_path: Path) -> None:
-    raw_response = json.loads(json_path.read_text())
+def load_response(path: Path) -> dict:
+    if path.suffix == ".cbor":
+        return cbor2.loads(path.read_bytes())
+    return json.loads(path.read_text())
+
+
+def convert_to_markdown(input_path: Path, md_path: Path) -> None:
+    raw_response = load_response(input_path)
     document = response_parser.parse(raw_response)
 
     lines = []
@@ -105,7 +112,7 @@ def process_file_via_aws(
     out_dir: Path,
 ) -> None:
     safe_name = key.replace("/", "_")
-    json_path = out_dir / f"{safe_name}.json"
+    cbor_path = out_dir / f"{safe_name}.cbor"
     md_path = out_dir / f"{safe_name}.md"
 
     print(f"  Starting Textract job for s3://{bucket}/{key}")
@@ -113,30 +120,43 @@ def process_file_via_aws(
     print(f"  Job ID: {job_id}")
 
     raw_response = poll_until_complete(textract_client, job_id)
-    json_path.write_text(json.dumps(raw_response, indent=2, default=str))
-    print(f"  Saved raw response -> {json_path}")
+    cbor_path.write_bytes(cbor2.dumps(raw_response))
+    print(f"  Saved raw response -> {cbor_path}")
 
-    convert_to_markdown(json_path, md_path)
+    convert_to_markdown(cbor_path, md_path)
 
 
 def main():
     if len(sys.argv) == 2:
-        json_path = Path(sys.argv[1])
-        convert_to_markdown(json_path, json_path.with_suffix(".md"))
+        input_path = Path(sys.argv[1])
+        convert_to_markdown(input_path, input_path.with_suffix(".md"))
         return
 
     OUTPUT_DIR.mkdir(exist_ok=True)
 
-    # Determine which pilots already have all their JSON results locally.
+    # Determine which pilots already have all their results locally.
     pilots_needing_aws = []
     for pilot in PILOT_PREFIXES:
-        existing = sorted(OUTPUT_DIR.glob(f"{S3_PREFIX}_{pilot}_*.json"))
-        if existing:
-            print(f"\nPilot {pilot}: found {len(existing)} local JSON file(s), skipping AWS.")
-            for json_path in existing:
+        cbor_files = sorted(OUTPUT_DIR.glob(f"{S3_PREFIX}_{pilot}_*.cbor"))
+        json_files = sorted(OUTPUT_DIR.glob(f"{S3_PREFIX}_{pilot}_*.json"))
+        if cbor_files:
+            print(f"\nPilot {pilot}: found {len(cbor_files)} local CBOR file(s), skipping AWS.")
+            for cbor_path in cbor_files:
+                md_path = cbor_path.with_suffix(".md")
+                try:
+                    convert_to_markdown(cbor_path, md_path)
+                except Exception as e:
+                    print(f"  ERROR converting {cbor_path.name}: {e}")
+        elif json_files:
+            print(f"\nPilot {pilot}: found {len(json_files)} local JSON file(s), converting to CBOR, skipping AWS.")
+            for json_path in json_files:
+                cbor_path = json_path.with_suffix(".cbor")
+                raw_response = load_response(json_path)
+                cbor_path.write_bytes(cbor2.dumps(raw_response))
+                print(f"  Wrote {cbor_path.name}")
                 md_path = json_path.with_suffix(".md")
                 try:
-                    convert_to_markdown(json_path, md_path)
+                    convert_to_markdown(cbor_path, md_path)
                 except Exception as e:
                     print(f"  ERROR converting {json_path.name}: {e}")
         else:

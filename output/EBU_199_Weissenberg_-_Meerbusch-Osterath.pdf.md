@@ -428,7 +428,7 @@ busch-Osterath. Im betroffenen Bereich beträgt die maximal zulässige Geschwind
 Die nachfolgende Abbildung gibt einen Überblick zur geografischen Lage des Ereignisorts.
 Bockum Serm Benrad-Nord Cracau L379 Krefeld Linn	L441
 	Abzweigstelle Abzweigstelle Weißenberg Erftkanal
-Stadtmitte 4 Krefeld-Oppum Sankt Tönis Benrad Lehmheide Dießem/ -Stratum Gellep	
+Stadtmitte 4 Krefeld-Oppum Gellep Sankt Tönis Benrad Lehmheide Dießem/ -Stratum	
 Abzweigstelle Lohbruch Niersto Fischeln Ossum- Bösinghoven Lank-Latum	16 Neuss Am Kaiser Furth rbuttgen Eggers Neuss Gbf te
 Forstwald Bosinghoven Langst -Kierst (443 24 Krefeld L384 Forstwald 25 Krefeld Lank Lotum "Fichtenhain Ilverich AM Strümp	Morgensternsheide Furth-Sud Hafengebiet Neuss A3
 Bahnhof Meerbusch-Osterath 1137 Osterath	Schwarzb Longerbahn Neuss Neuss Hbf
@@ -446,7 +446,7 @@ Seite 3 von 49
 | Bockum Serm                                                                                                                    | L441                                                                           |
 |--------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
 | Benrad-Nord Cracau L379 Krefeld Linn                                                                                           | Abzweigstelle Abzweigstelle Weißenberg Erftkanal                               |
-| Stadtmitte 4 Krefeld-Oppum Sankt Tönis Benrad Lehmheide Dießem/ -Stratum Gellep                                                |                                                                                |
+| Stadtmitte 4 Krefeld-Oppum Gellep Sankt Tönis Benrad Lehmheide Dießem/ -Stratum                                                |                                                                                |
 | Abzweigstelle Lohbruch Niersto Fischeln Ossum- Bösinghoven Lank-Latum                                                          | 16 Neuss Am Kaiser Furth rbuttgen Eggers Neuss Gbf te                          |
 | Forstwald Bosinghoven Langst -Kierst (443 24 Krefeld L384 Forstwald 25 Krefeld Lank Lotum "Fichtenhain Ilverich AM Strümp      | Morgensternsheide Furth-Sud Hafengebiet Neuss A3                               |
 | Bahnhof Meerbusch-Osterath 1137 Osterath                                                                                       | Schwarzb Longerbahn Neuss Neuss Hbf                                            |
@@ -488,8 +488,8 @@ Zugkollision, 05.12.2017, Weißenberg (Abzw) - Meerbusch-Osterath
 BU 37,8 LzH-Fu BUES2000-LzH-FU "Broicherweg" 37785 2							o		Abzw. v.u.n Lohbruch				023	
 							v201	38,480						
 							in 2							43,494 N
-27672							S:		III EBÜT 80-V(A)-Hp V(A)-Hp EBUT	201		"Of" Stw Osterath 432 05 Meerbusch- Bf 54 VI LzHH 900'E7 BUES 72-D/LzHH		is
-E i 110 108 203 305 307 S					: 312 170 175	102	1171-02 EL6 9E 500 Weißenberg Abzw.		BUES2000-LzH-Fu Broicher Seite' BU 39.0 610'50 IF 38.672 BU 38,6 BUES2000-LzH-Fu 38692 Lauvenburg" der re Vd	200	Sbk 201 39,482 -	BUES **** Anschluft RWE -202 I>I EBÜT80-LzH-Fü/Hp . : BU 40,8(IV) BUES 2000-LzH-Hp/FU 58 Mankartzweg &	11-21 . 1 2	- . = I or ~ / A/n A n 42,421 S1 a 41,430 et
+27672							S:		III EBÜT 80-V(A)-Hp V(A)-Hp EBUT	201		Osterath "Of" Stw 432 05 Meerbusch- Bf 54 VI LzHH 900'E7 BUES 72-D/LzHH		is
+E i 110 108 203 305 307 S					: 312 170 175	102	1171-02 EL6 9E 500 Weißenberg Abzw.		Broicher Seite' BU 39.0 BUES2000-LzH-Fu 610'50 IF 38.672 BU 38,6 BUES2000-LzH-Fu 38692 Lauvenburg" der re Vd	200	Sbk 201 39,482 -	BUES **** Anschluft RWE -202 I>I EBÜT80-LzH-Fü/Hp . : BU 40,8(IV) BUES 2000-LzH-Hp/FU & Mankartzweg 58	11-21 . 1 2	- . = I or ~ / A/n A n 42,421 S1 a 41,430 et
 		1 206												
 	701			I	170								SEVEN	
 			700			200								
@@ -505,13 +505,13 @@ Seite 5 von 49
 |-------------------------|------------------|-------------|-----|-----------------|----------------|-----|---------------|------------------------|----------------------------------------------------------|-----|----------------|-------------------------------------------------------------------------|-------------|----------------------------------|
 | LzH-Fu                  |                  |             |     |                 |                |     | v201          | 38,480                 |                                                          |     |                | v.u.n Lohbruch                                                          | 023         |                                  |
 | BU 37,8 BUES2000-LzH-FU | "Broicherweg"    | 37785 2     |     |                 |                |     |               | in 2                   |                                                          |     |                |                                                                         |             | 43,494 N                         |
-|                         |                  |             |     | 27672           |                |     | S:            |                        | III EBÜT 80-V(A)-Hp V(A)-Hp EBUT                         | 201 |                | "Of" Stw Osterath 432 05 Meerbusch- Bf 54 VI LzHH 900'E7 BUES 72-D/LzHH |             | is                               |
-|                         | 108 S            | 307         |     | E i 110 203 305 | : 312 170 175  |     | 1171-02       | Weißenberg             | BUES2000-LzH-Fu Broicher Seite' BU 39.0 610'50 IF 38.672 | 200 | Sbk 201 39,482 | BUES **** Anschluft RWE -202 EBÜT80-LzH-Fü/Hp                           | 11-21 . 1 2 | - . = I or ~ / A/n A n 42,421 S1 |
+|                         |                  |             |     | 27672           |                |     | S:            |                        | III EBÜT 80-V(A)-Hp V(A)-Hp EBUT                         | 201 |                | Osterath "Of" Stw 432 05 Meerbusch- Bf 54 VI LzHH 900'E7 BUES 72-D/LzHH |             | is                               |
+|                         | 108 S            | 307         |     | E i 110 203 305 | : 312 170 175  |     | 1171-02       | Weißenberg             | Broicher Seite' BU 39.0 BUES2000-LzH-Fu 610'50 IF 38.672 | 200 | Sbk 201 39,482 | BUES **** Anschluft RWE -202 EBÜT80-LzH-Fü/Hp                           | 11-21 . 1 2 | - . = I or ~ / A/n A n 42,421 S1 |
 |                         |                  | 1 206       |     |                 |                | 102 | 500           | EL6 9E                 | BU 38,6 BUES2000-LzH-Fu 38692 Lauvenburg" re             |     |                | I>I . :                                                                 |             |                                  |
 |                         | 701              |             |     | I               | 170            |     |               | Abzw.                  | der Vd                                                   |     | -              |                                                                         | SEVEN       |                                  |
 |                         |                  |             | 700 |                 |                | 200 |               |                        |                                                          |     |                |                                                                         |             | a 41,430                         |
 |                         |                  | 175 174 173 |     | 172 171         | 170            |     | A             | 36,490                 |                                                          |     |                |                                                                         |             |                                  |
-|                         | Gbf Neuss v.u.n. |             |     |                 | Pbf nach Neuss | 543 | Pbf Neuss von | Abzw. v.u.n. Erftkanal |                                                          |     |                | BU 40,8(IV) BUES 2000-LzH-Hp/FU 58 Mankartzweg &                        | 201         | et                               |
+|                         | Gbf Neuss v.u.n. |             |     |                 | Pbf nach Neuss | 543 | Pbf Neuss von | Abzw. v.u.n. Erftkanal |                                                          |     |                | BUES 2000-LzH-Hp/FU BU 40,8(IV) & Mankartzweg 58                        | 201         | et                               |
 
 
 ---

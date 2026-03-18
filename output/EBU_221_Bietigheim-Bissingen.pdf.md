@@ -521,7 +521,7 @@ Segelfluggelände chentshofen Lochgau	6	Hessi Ladegutverlust	381 Besigheim Benni
 Weißenhof		Husarenhof	Höpfigheim 356
 Abendoerg Kleinsachsen- 301 heim		107 immgarnspinnerei	Ingersheim Steinheim an der Murr
 Sachsenheim		ohemer Forst	F Pleidels Murr Lehrhof heim
-Sachsenheim			Pleidelsheim 5 Rielingshäuse Marbach
+Sachsenheim			Marbach Pleidelsheim 5 Rielingshäuse
 X 6			Y Marbach am
 	Bissingen	Entgleisung Bietigheim-Bissinge	GC 68327 Neckar enningen am
 		Bietigheim-	Neckar Neckar C Erdmann- Beihingen
@@ -567,7 +567,7 @@ Seite 7 von 38
 |                                      | Weißenhof     | Husarenhof                                   | Höpfigheim 356                               |
 | Kleinsachsen- heim                   | Abendoerg 301 | 107 immgarnspinnerei                         | Ingersheim Steinheim an der Murr             |
 | Sachsenheim                          |               | ohemer Forst                                 | F Pleidels Murr Lehrhof heim                 |
-| Sachsenheim                          |               |                                              | Pleidelsheim 5 Rielingshäuse Marbach         |
+| Sachsenheim                          |               |                                              | Marbach Pleidelsheim 5 Rielingshäuse         |
 |                                      | 6             | X                                            | Y Marbach am                                 |
 |                                      | Bissingen     | Entgleisung Bietigheim-Bissinge              | GC 68327 Neckar enningen am                  |
 |                                      |               | Bietigheim-                                  | Neckar Neckar C                              |
