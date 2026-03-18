@@ -4,9 +4,11 @@ Extract tables from S3 documents using AWS Textract and convert to Markdown.
 """
 
 import json
+import sys
 import time
 import boto3
 from pathlib import Path
+from tabulate import tabulate
 from textractor.parsers import response_parser
 
 S3_BUCKET = "matey-jack-bedrock-batch"
@@ -71,10 +73,31 @@ def collect_all_pages(textract_client, job_id: str, first_response: dict) -> dic
     return result
 
 
-def process_file(
+def convert_to_markdown(json_path: Path, md_path: Path) -> None:
+    raw_response = json.loads(json_path.read_text())
+    document = response_parser.parse(raw_response)
+
+    lines = []
+    for page in document.pages:
+        lines.append(f"## Page {page.id}\n")
+        lines.append(page.get_text())
+        for table in page.tables:
+            grid = [[""] * table.column_count for _ in range(table.row_count)]
+            for cell in table.children:
+                r, c = cell.row_index - 1, cell.col_index - 1
+                if 0 <= r < table.row_count and 0 <= c < table.column_count:
+                    grid[r][c] = cell.text
+            lines.append("\n")
+            lines.append(tabulate(grid, tablefmt="github"))
+            lines.append("\n")
+
+    md_path.write_text("\n".join(lines))
+    print(f"  Saved markdown -> {md_path}")
+
+
+def process_file_via_aws(
     s3_client,
     textract_client,
-    region: str,
     bucket: str,
     key: str,
     out_dir: Path,
@@ -83,42 +106,49 @@ def process_file(
     json_path = out_dir / f"{safe_name}.json"
     md_path = out_dir / f"{safe_name}.md"
 
-    if json_path.exists():
-        print(f"  JSON already exists, skipping AWS calls -> {json_path}")
-        raw_response = json.loads(json_path.read_text())
-    else:
-        print(f"  Starting Textract job for s3://{bucket}/{key}")
-        job_id = start_analysis(textract_client, bucket, key)
-        print(f"  Job ID: {job_id}")
+    print(f"  Starting Textract job for s3://{bucket}/{key}")
+    job_id = start_analysis(textract_client, bucket, key)
+    print(f"  Job ID: {job_id}")
 
-        raw_response = poll_until_complete(textract_client, job_id)
+    raw_response = poll_until_complete(textract_client, job_id)
+    json_path.write_text(json.dumps(raw_response, indent=2, default=str))
+    print(f"  Saved raw response -> {json_path}")
 
-        json_path.write_text(json.dumps(raw_response, indent=2, default=str))
-        print(f"  Saved raw response -> {json_path}")
-
-    document = response_parser.parse(raw_response)
-    markdown = document.get_text_and_words(config=None)  # fallback
-
-    # Build markdown with tables rendered
-    lines = []
-    for page in document.pages:
-        lines.append(f"## Page {page.id}\n")
-        lines.append(page.get_text())
-        for table in page.tables:
-            lines.append("\n")
-            lines.append(table.to_markdown())
-            lines.append("\n")
-    markdown = "\n".join(lines)
-
-    md_path.write_text(markdown)
-    print(f"  Saved markdown -> {md_path}")
+    convert_to_markdown(json_path, md_path)
 
 
 def main():
-    OUTPUT_DIR.mkdir(exist_ok=True)
-    s3_client, textract_client, region = make_clients(AWS_REGION, AWS_PROFILE)
+    if len(sys.argv) == 2:
+        json_path = Path(sys.argv[1])
+        convert_to_markdown(json_path, json_path.with_suffix(".md"))
+        return
 
+    OUTPUT_DIR.mkdir(exist_ok=True)
+
+    # Determine which pilots already have all their JSON results locally.
+    pilots_needing_aws = []
     for pilot in PILOT_PREFIXES:
+        existing = sorted(OUTPUT_DIR.glob(f"{S3_PREFIX}_{pilot}_*.json"))
+        if existing:
+            print(f"\nPilot {pilot}: found {len(existing)} local JSON file(s), skipping AWS.")
+            for json_path in existing:
+                md_path = json_path.with_suffix(".md")
+                try:
+                    convert_to_markdown(json_path, md_path)
+                except Exception as e:
+                    print(f"  ERROR converting {json_path.name}: {e}")
+        else:
+            pilots_needing_aws.append(pilot)
+
+    if not pilots_needing_aws:
+        print("\nDone.")
+        return
+
+    # Only connect to AWS for pilots that have no local JSON yet.
+    print(f"\nConnecting to AWS for pilots: {' '.join(pilots_needing_aws)}")
+    s3_client, textract_client, _region = make_clients(AWS_REGION, AWS_PROFILE)
+
+    for pilot in pilots_needing_aws:
         prefix = f"{S3_PREFIX}/{pilot}"
         print(f"\nDiscovering files under s3://{S3_BUCKET}/{prefix}")
         keys = list_s3_files(s3_client, S3_BUCKET, prefix)
@@ -127,7 +157,7 @@ def main():
             continue
         for key in keys:
             try:
-                process_file(s3_client, textract_client, region, S3_BUCKET, key, OUTPUT_DIR)
+                process_file_via_aws(s3_client, textract_client, S3_BUCKET, key, OUTPUT_DIR)
             except Exception as e:
                 print(f"  ERROR processing {key}: {e}")
 
