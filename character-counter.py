@@ -14,11 +14,15 @@ file_counts: dict[str, Counter] = {}
 file_sizes: dict[str, int] = {}
 
 IGNORE = set("äöüÄÖÜß§€")
+ESCAPES = {'\r': '\\r', '\n': '\\n'}
+
+def fmt_ch(ch):
+    return ESCAPES.get(ch, ch)
 
 for path in files:
     text = open(path, encoding="utf-8", errors="replace").read()
     file_sizes[path] = len(text)
-    file_counts[path] = Counter(ch for ch in text if ord(ch) > 0x7F and ch not in IGNORE)
+    file_counts[path] = Counter(ch for ch in text if (ord(ch) > 0x7F or ch in '\r\n') and ch not in IGNORE)
 
 # Global totals
 global_counts: Counter = Counter()
@@ -33,7 +37,7 @@ print("-" * 40)
 for ch, count in global_counts.most_common():
     cp = f"U+{ord(ch):04X}"
     freq = count / total_chars * 100
-    print(f"{ch!r:<6} {cp:<12} {count:>10,} {freq:>7.3f}%")
+    print(f"{fmt_ch(ch):<6} {cp:<12} {count:>10,} {freq:>7.3f}%")
 
 # Global proportion per character (normalized by total size of all files)
 total_size = sum(file_sizes.values())
@@ -67,4 +71,4 @@ else:
     for path, ch, gp, fp, dev in deviations:
         short = path.replace("output/", "")
         cp = f"U+{ord(ch):04X}"
-        print(f"{short:<40} {ch!r:<5} {cp:<12} {gp*100:>7.3f}% {fp*100:>7.3f}% {dev*100:>+7.1f}%")
+        print(f"{short:<40} {fmt_ch(ch):<5} {cp:<12} {gp*100:>7.3f}% {fp*100:>7.3f}% {dev*100:>+7.1f}%")

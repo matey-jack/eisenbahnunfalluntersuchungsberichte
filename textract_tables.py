@@ -79,7 +79,7 @@ def convert_to_markdown(json_path: Path, md_path: Path) -> None:
 
     lines = []
     for page in document.pages:
-        lines.append(f"## Page {page.id}\n")
+        lines.append(f"---\n")
         lines.append(page.get_text())
         for table in page.tables:
             grid = [[""] * table.column_count for _ in range(table.row_count)]
