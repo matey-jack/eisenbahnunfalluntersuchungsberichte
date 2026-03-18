@@ -4,6 +4,7 @@ Extract tables from S3 documents using AWS Textract and convert to Markdown.
 """
 
 import json
+import re
 import sys
 import time
 import boto3
@@ -80,7 +81,8 @@ def convert_to_markdown(json_path: Path, md_path: Path) -> None:
     lines = []
     for page in document.pages:
         lines.append(f"---\n")
-        lines.append(page.get_text())
+        page_text = re.sub(r"\n{2,}", "\n", page.get_text())
+        lines.append(page_text)
         for table in page.tables:
             grid = [[""] * table.column_count for _ in range(table.row_count)]
             for cell in table.children:
