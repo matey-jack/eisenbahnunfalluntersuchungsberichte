@@ -4,7 +4,7 @@
 import glob
 from collections import Counter
 
-files = sorted(glob.glob("output/*.md"))
+files = sorted(glob.glob("aws-textract-output/*.md"))
 if not files:
     print("No files found in output/*.md")
     exit(1)

@@ -20,7 +20,7 @@ AWS_REGION = "eu-central-1"
 AWS_PROFILE = "llm-user"
 
 POLL_INTERVAL_SECONDS = 30
-OUTPUT_DIR = Path("output")
+OUTPUT_DIR = Path("aws-textract-output")
 
 
 def make_clients(region: str, profile: str):
