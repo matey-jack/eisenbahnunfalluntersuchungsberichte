@@ -2,3 +2,4 @@
 .idea/
 aws-textract-output/*.cbor
 aws-textract-output/*.zip
+originals/

@@ -7,7 +7,7 @@ from datalab_sdk.models import ConvertOptions
 
 client = DatalabClient()  # Uses DATALAB_API_KEY env var
 
-for pdf in sorted(Path("originals").glob("*.pdf"))[:20]:
+for pdf in sorted(Path("originals").glob("*.pdf")):
     filename = pdf.name
     prefix = filename[:3]
     targetDir = f"output/{prefix}"
