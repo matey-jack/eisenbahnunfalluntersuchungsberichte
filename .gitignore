@@ -1,5 +1,4 @@
 .venv
 .idea/
-output/*.json
-output/*.cbor
-output/*.zip
+aws-textract-output/*.cbor
+aws-textract-output/*.zip
