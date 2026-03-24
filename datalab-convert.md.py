@@ -1,18 +1,27 @@
+import time
 from os import mkdir
+from pathlib import Path
 
 from datalab_sdk import DatalabClient
 
-filename = "032_Bad Lausick.pdf"
-prefix = filename[:3]
-targetDir = f"output/{prefix}"
-mkdir(targetDir, 0o755)
-
 client = DatalabClient()  # Uses DATALAB_API_KEY env var
 
-# Convert PDF to markdown
-result = client.convert("originals/" + filename)
-print(result.markdown)
+for pdf in sorted(Path("originals").glob("*.pdf"))[:20]:
+    filename = pdf.name
+    prefix = filename[:3]
+    targetDir = f"output/{prefix}"
+    mkdir(targetDir, 0o755)
 
-# Save output and images
-result.save_output(targetDir + "/" + prefix)
+    if Path(targetDir).exists():
+        print(f"skipping {filename}")
+        continue
+
+    mkdir(targetDir, 0o755)
+    print(f"processing {filename}")
+    start = time.time()
+
+    result = client.convert(pdf)
+    result.save_output(f"{targetDir}/{prefix}")
+
+    print(f"  done in {time.time() - start:.1f}s")
 
