@@ -1,7 +1,9 @@
 Conclusion: AWS is too expensive for me and Claude says that there are better PDF miners than pdfminer.six which I should try.
 
+Datalab.to did a great job of removing headers and footers, but for document 014 this didn't work.
 
 
+---
 Write a Python script that does the following:
 
 I have some files on S3 that I want to pass to AWS Textract using the StartDocumentAnalysis with the Tables option enabled.
