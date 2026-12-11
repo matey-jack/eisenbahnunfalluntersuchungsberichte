@@ -2,6 +2,10 @@
 
 German railway accident investigation reports, converted from PDF to Markdown and HTML so they are easy to read on any device and to process further.
 
+Zusammenfassungen durch LLMs und statistische Auswertung der Berichte gibt es im anderen 
+Projekt: https://github.com/matey-jack/railway-accident-statistics 
+
+
 ## Layout
 
 - `originals/`: the original PDF reports (`NNN_Place.pdf`).
